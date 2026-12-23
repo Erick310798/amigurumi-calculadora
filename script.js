@@ -37,8 +37,8 @@ function compute() {
   const cifAmount = directCost * (state.cif / 100);
   const subtotal = directCost + cifAmount;
   const marginAmount = subtotal * (state.margin / 100);
-  const price = (subtotal + marginAmount) || 0.01;
-  return { materialsTotal, laborTotal, cifAmount, marginAmount, price: price > 0 ? price : 0.01 };
+  const price = subtotal + marginAmount;
+  return { materialsTotal, laborTotal, cifAmount, marginAmount, price };
 }
 
 function updateTotals() {
@@ -57,7 +57,7 @@ function updateTotals() {
   const breakdown = document.getElementById("breakdown");
   breakdown.innerHTML = "";
   rows.forEach((r) => {
-    const pct = (r.amount / price) * 100;
+    const pct = price > 0 ? (r.amount / price) * 100 : 0;
     const block = document.createElement("div");
     // SE CAMBIÓ "$" POR appCurrency
     block.innerHTML = `
